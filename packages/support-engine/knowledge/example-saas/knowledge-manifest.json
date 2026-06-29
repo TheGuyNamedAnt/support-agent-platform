@@ -1,0 +1,34 @@
+{
+  "manifest_version": "1.0.0",
+  "project_slug": "exampledesk-cloud",
+  "description": "Portable support-agent fixture knowledge base for ExampleDesk Cloud.",
+  "audience_layers": ["customer", "internal", "policy", "known_issue"],
+  "source_authority_order": [
+    "support_policy",
+    "known_bugs",
+    "release_notes"
+  ],
+  "knowledge_sets": [
+    {
+      "id": "support_policy",
+      "source_id": "support_policy",
+      "path": "support-policy/basic-policy.md",
+      "audience": "policy",
+      "description": "Customer-safe escalation and response policy for the ExampleDesk fixture."
+    },
+    {
+      "id": "known_bugs",
+      "source_id": "known_bugs",
+      "path": "known-bugs/active-known-bugs.md",
+      "audience": "known_issue",
+      "description": "Known ExampleDesk fixture issues used for portability testing."
+    },
+    {
+      "id": "release_notes",
+      "source_id": "release_notes",
+      "path": "release-notes/current-release.md",
+      "audience": "internal",
+      "description": "Recent ExampleDesk fixture changes."
+    }
+  ]
+}

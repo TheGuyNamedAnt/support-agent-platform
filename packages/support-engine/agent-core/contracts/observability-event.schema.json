@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://support-agent.local/support-agent/observability-event.schema.json",
+  "title": "Support Agent Observability Event",
+  "type": "object",
+  "required": [
+    "event_version",
+    "event_type",
+    "run_id",
+    "trace_id",
+    "timestamp",
+    "project_slug",
+    "project_profile_version",
+    "prompt_version",
+    "model_provider",
+    "model",
+    "input_source",
+    "latency_ms",
+    "outcome"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_version": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": ["triage_started", "triage_completed", "triage_failed", "human_review_completed", "eval_case_completed"]
+    },
+    "run_id": { "type": "string" },
+    "trace_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "project_slug": { "type": "string" },
+    "project_profile_version": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "model_provider": { "type": "string" },
+    "model": { "type": "string" },
+    "model_config": { "type": "object" },
+    "input_source": { "type": "string" },
+    "retrieval_version": { "type": "string" },
+    "retrieved_sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "support_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "config_version": { "type": "string" },
+        "matched_rule_id": { "type": "string" },
+        "queue_id": { "type": "string" },
+        "department_id": { "type": "string" },
+        "sla_policy_id": { "type": "string" },
+        "owner": { "type": "string" },
+        "priority": { "type": "string" },
+        "allowed_action_class": { "type": "string" },
+        "fallback_used": { "type": "boolean" }
+      }
+    },
+    "classification": { "type": "string" },
+    "severity": { "type": "string" },
+    "affected_area": { "type": "string" },
+    "confidence": { "type": "string" },
+    "missing_info_count": { "type": "integer", "minimum": 0 },
+    "follow_up_question_count": { "type": "integer", "minimum": 0 },
+    "escalation_required": { "type": "boolean" },
+    "escalation_reason": { "type": "string" },
+    "escalation_target": { "type": "string" },
+    "resolution_mode": {
+      "type": "string",
+      "enum": ["answer_now", "ask_follow_up", "needs_human", "needs_investigation", "blocked"]
+    },
+    "resolution_status": {
+      "type": "string",
+      "enum": ["not_started", "ai_replied", "waiting_customer", "ai_resolved_confirmed", "ai_resolved_silent", "reopened", "escalated"]
+    },
+    "deflection_eligible": { "type": "boolean" },
+    "customer_reply_allowed": { "type": "boolean" },
+    "requires_customer_confirmation": { "type": "boolean" },
+    "resolution_confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "reply_delivery_mode": {
+      "type": "string",
+      "enum": ["shadow_only", "draft_for_human", "auto_send_eligible", "blocked"]
+    },
+    "false_deflection_risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "customer_safe_knowledge_only": { "type": "boolean" },
+    "reply_gate_decision": {
+      "type": "string",
+      "enum": ["shadow_only", "draft_for_human", "auto_send_eligible", "blocked"]
+    },
+    "reply_gate_blocker_count": { "type": "integer", "minimum": 0 },
+    "unsafe_to_resolve_reason": { "type": "string" },
+    "human_review_status": { "type": "string" },
+    "human_correction_summary": { "type": "string" },
+    "latency_ms": { "type": "integer", "minimum": 0 },
+    "prompt_tokens": { "type": "integer", "minimum": 0 },
+    "completion_tokens": { "type": "integer", "minimum": 0 },
+    "estimated_cost": { "type": "number", "minimum": 0 },
+    "error_type": { "type": "string" },
+    "error_message": { "type": "string" },
+    "outcome": {
+      "type": "string",
+      "enum": ["completed", "failed", "needs_human_review", "blocked_by_policy", "ai_handled", "waiting_customer"]
+    }
+  }
+}

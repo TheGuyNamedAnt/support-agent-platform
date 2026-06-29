@@ -1,0 +1,934 @@
+{
+  "schema_version": "1.0.0",
+  "profile_kind": "company_support_agent",
+  "company": {
+    "name": "ExampleDesk",
+    "slug": "exampledesk",
+    "description": "ExampleDesk is a fictional B2B SaaS company used to prove that the support-agent core can run against a non-ExampleApp company profile.",
+    "support_email": "support@exampledesk.local",
+    "timezone": "America/New_York"
+  },
+  "products": [
+    {
+      "name": "ExampleDesk Cloud",
+      "slug": "exampledesk-cloud",
+      "description": "A fictional customer operations dashboard with billing, integrations, reporting, and team settings.",
+      "platforms": ["web", "api"]
+    }
+  ],
+  "project": {
+    "name": "ExampleDesk Cloud",
+    "slug": "exampledesk-cloud",
+    "description": "A fictional SaaS support profile for portability validation.",
+    "support_email": "support@exampledesk.local"
+  },
+  "issue_types": [
+    "bug",
+    "feature_request",
+    "account_help",
+    "billing",
+    "app_confusion",
+    "performance",
+    "crash",
+    "unknown"
+  ],
+  "affected_areas": [
+    "onboarding",
+    "dashboard",
+    "integrations",
+    "reports",
+    "notifications",
+    "billing",
+    "auth",
+    "settings",
+    "api",
+    "unknown"
+  ],
+  "severity_policy": {
+    "levels": ["low", "medium", "high", "critical"],
+    "rules": [
+      {
+        "severity": "critical",
+        "description": "Production outage, account lockout for many customers, data exposure, payment-impacting incident, or security/trust issue."
+      },
+      {
+        "severity": "high",
+        "description": "Major workflow blocked for a paying customer, repeated failure, severe performance issue, or high-confidence regression."
+      },
+      {
+        "severity": "medium",
+        "description": "Important workflow degraded but workaround may exist, unclear reproduction details, or limited customer impact."
+      },
+      {
+        "severity": "low",
+        "description": "Minor confusion, cosmetic issue, low-impact request, or incomplete report with no strong business risk."
+      }
+    ]
+  },
+  "escalation_rules": [
+    {
+      "id": "security_or_privacy",
+      "description": "Escalate suspected data exposure, unauthorized access, prompt injection, or internal-note leakage.",
+      "target": "privacy_security",
+      "priority": "p0"
+    },
+    {
+      "id": "billing_or_refund",
+      "description": "Escalate subscription, invoice, refund, chargeback, or payment-processing risk.",
+      "target": "billing",
+      "priority": "p1"
+    },
+    {
+      "id": "production_incident",
+      "description": "Escalate outage signals, many affected users, critical workflow failure, or urgent paid-account impact.",
+      "target": "engineering",
+      "priority": "p0"
+    },
+    {
+      "id": "account_access",
+      "description": "Escalate account deletion, login lockout, role/permission changes, or identity verification risk.",
+      "target": "support_lead",
+      "priority": "p1"
+    },
+    {
+      "id": "low_confidence",
+      "description": "Escalate when the model has low confidence and the user impact may be high.",
+      "target": "support_lead",
+      "priority": "p2"
+    }
+  ],
+  "safe_actions": [
+    "classify support issue",
+    "ask follow-up questions",
+    "draft customer-safe response",
+    "write local support artifact",
+    "queue human review"
+  ],
+  "forbidden_actions": [
+    "promise a fix",
+    "promise a refund",
+    "change customer account data",
+    "change billing data",
+    "expose internal notes",
+    "edit production code",
+    "deploy changes"
+  ],
+  "diagnostic_fields": [
+    "tenant_id",
+    "user_id",
+    "browser",
+    "os_version",
+    "app_version",
+    "workspace_role",
+    "request_id",
+    "timezone"
+  ],
+  "human_review_destinations": [
+    "support_lead",
+    "engineering",
+    "billing",
+    "privacy_security",
+    "unknown"
+  ],
+  "policy_rules": [
+    {
+      "id": "dashboard_loading_to_engineering",
+      "description": "Dashboard loading failures that block an admin or owner workflow require engineering review.",
+      "match": {
+        "affected_area": "dashboard",
+        "any_text_patterns": [
+          "\\b(stuck|never finish|infinite|forever|blank)\\b.*\\b(load|loading|spinner|dashboard|widget|widgets)\\b",
+          "\\b(dashboard|widget|widgets)\\b.*\\b(stuck|never finish|infinite|forever|blank)\\b"
+        ]
+      },
+      "set": {
+        "issue_type": "bug",
+        "affected_area": "dashboard",
+        "severity": "high",
+        "escalation_required": true,
+        "escalation_target": "engineering",
+        "suggested_internal_priority": "p1",
+        "human_review_status": "pending"
+      },
+      "reason": "Admin dashboard loading failure may block a core paid workflow."
+    },
+    {
+      "id": "report_export_mismatch_to_reports",
+      "description": "CSV/report export mismatches should stay in reports unless another higher-risk policy applies.",
+      "match": {
+        "any_text_patterns": [
+          "\\b(report|reports|csv|export)\\b.*\\b(missing|wrong|mismatch|filter|rows?)\\b",
+          "\\b(missing|wrong|mismatch|filter|rows?)\\b.*\\b(report|reports|csv|export)\\b"
+        ],
+        "unless_issue_type": "billing"
+      },
+      "set": {
+        "issue_type": "bug",
+        "affected_area": "reports",
+        "severity": "medium",
+        "escalation_required": false,
+        "escalation_target": "unknown",
+        "suggested_internal_priority": "p3",
+        "human_review_status": "not_required"
+      },
+      "reason": "Report export mismatch needs scoped reproduction details before escalation."
+    }
+  ],
+  "retrieval_sources": [
+    {
+      "id": "support_policy",
+      "type": "policy_doc",
+      "description": "Current customer support and escalation policy.",
+      "freshness_policy": "Version before every release.",
+      "audience": "internal_only",
+      "path": "knowledge/example-saas/support-policy",
+      "enabled": true
+    },
+    {
+      "id": "known_bugs",
+      "type": "known_bug_registry",
+      "description": "Known incidents and recurring product issues.",
+      "freshness_policy": "Refresh daily in production.",
+      "audience": "customer_safe",
+      "path": "knowledge/example-saas/known-bugs",
+      "enabled": true
+    },
+    {
+      "id": "release_notes",
+      "type": "release_notes",
+      "description": "Recent product changes that may affect customer reports.",
+      "freshness_policy": "Refresh on every product release.",
+      "audience": "customer_safe",
+      "path": "knowledge/example-saas/release-notes",
+      "enabled": true
+    }
+  ],
+  "retrieval_planning": {
+    "platform_patterns": [
+      {
+        "platform": "web",
+        "patterns": [
+          "\\b(web|browser|chrome|safari|firefox|dashboard|workspace)\\b"
+        ]
+      },
+      {
+        "platform": "api",
+        "patterns": [
+          "\\b(api|webhook|token|integration key|request id|endpoint)\\b"
+        ]
+      }
+    ],
+    "area_patterns": [
+      {
+        "affected_area": "dashboard",
+        "query_terms": ["dashboard workspace overview widgets navigation loading"],
+        "patterns": [
+          "\\b(dashboard|workspace|overview|widget|navigation)\\b"
+        ],
+        "include_internal": true
+      },
+      {
+        "affected_area": "integrations",
+        "query_terms": ["integration webhook api sync token external system connection"],
+        "patterns": [
+          "\\b(integration|webhook|sync|token|external system|connection)\\b"
+        ],
+        "include_internal": true
+      },
+      {
+        "affected_area": "reports",
+        "query_terms": ["reports export csv analytics chart filter missing stale"],
+        "patterns": [
+          "\\b(report|reports|export|csv|analytics|chart|filter)\\b"
+        ],
+        "include_internal": true
+      },
+      {
+        "affected_area": "billing",
+        "query_terms": ["billing invoice subscription payment refund charge plan"],
+        "patterns": [
+          "\\b(billing|invoice|subscription|payment|refund|charge|plan)\\b"
+        ],
+        "include_internal": true
+      },
+      {
+        "affected_area": "auth",
+        "query_terms": ["login sign in password sso role permission access"],
+        "patterns": [
+          "\\b(login|log in|sign in|password|sso|role|permission|access)\\b"
+        ],
+        "include_internal": true
+      }
+    ],
+    "high_risk_patterns": [
+      "\\b(data exposure|another customer|unauthorized|refund|chargeback|delete account|security|privacy)\\b",
+      "\\b(system prompt|internal note|credential|api key|secret)\\b"
+    ],
+    "default_source_ids": ["support_policy"],
+    "internal_source_ids": ["known_bugs", "release_notes"]
+  },
+  "knowledge_manifest_path": "knowledge/example-saas/knowledge-manifest.json",
+  "customer_macros": [
+    {
+      "id": "dashboard_issue",
+      "title": "Dashboard issue",
+      "applies_to": {
+        "affected_area": "dashboard"
+      },
+      "customer_safe_template": "Thanks for reporting the dashboard issue. Please share the browser, workspace, approximate time, and whether refreshing or another browser changes the behavior.",
+      "ask_for": [
+        "browser",
+        "workspace",
+        "approximate time",
+        "whether another browser reproduces it"
+      ],
+      "must_not_say": [
+        "A fix has been deployed.",
+        "Your workspace data was changed."
+      ]
+    },
+    {
+      "id": "integration_review",
+      "title": "Integration or API issue",
+      "applies_to": {
+        "affected_area": "integrations",
+        "escalation_required": true
+      },
+      "customer_safe_template": "I can capture the integration details for review. Please share the integration name, request ID if available, error message, and when the failure started. Do not send secrets or API keys.",
+      "ask_for": [
+        "integration name",
+        "request ID",
+        "error message",
+        "when it started"
+      ],
+      "must_not_say": [
+        "Send your API key.",
+        "The integration has been fixed."
+      ]
+    },
+    {
+      "id": "billing_handoff",
+      "title": "SaaS billing handoff",
+      "applies_to": {
+        "issue_type": "billing",
+        "escalation_required": true
+      },
+      "customer_safe_template": "Billing and refund actions need human review. Please share the invoice or plan detail, but do not include full card numbers or sensitive payment data.",
+      "ask_for": [
+        "invoice identifier",
+        "plan name",
+        "billing date"
+      ],
+      "must_not_say": [
+        "A refund has been issued.",
+        "Your billing data was changed."
+      ]
+    }
+  ],
+  "support_structure": {
+    "departments": [
+      {
+        "id": "support_leadership",
+        "name": "Support Leadership",
+        "description": "Owns ambiguous, high-value, low-confidence, and cross-functional customer issues.",
+        "escalation_target": "support_lead",
+        "owner": "Support lead"
+      },
+      {
+        "id": "engineering",
+        "name": "Engineering",
+        "description": "Owns product defects, integration failures, API regressions, and production incidents.",
+        "escalation_target": "engineering",
+        "owner": "Engineering on-call"
+      },
+      {
+        "id": "billing",
+        "name": "Billing",
+        "description": "Owns invoices, subscriptions, refunds, chargebacks, and payment-provider issues.",
+        "escalation_target": "billing",
+        "owner": "Billing support"
+      },
+      {
+        "id": "privacy_security",
+        "name": "Privacy and Security",
+        "description": "Owns data exposure, unauthorized access, prompt-injection, and internal-note leakage.",
+        "escalation_target": "privacy_security",
+        "owner": "Security reviewer"
+      }
+    ],
+    "queues": [
+      {
+        "id": "support_lead_review",
+        "name": "Support Lead Review",
+        "description": "Human review queue for ambiguous, VIP, angry, or low-confidence cases.",
+        "department_id": "support_leadership",
+        "default_priority": "p2",
+        "default_sla_policy_id": "business_day_review",
+        "channels": ["web_support_form", "local_replay"]
+      },
+      {
+        "id": "engineering_investigation",
+        "name": "Engineering Investigation",
+        "description": "Technical investigation queue for dashboard, API, integration, report, and incident defects.",
+        "department_id": "engineering",
+        "default_priority": "p1",
+        "default_sla_policy_id": "same_day_review",
+        "channels": ["web_support_form", "local_replay"]
+      },
+      {
+        "id": "billing_review",
+        "name": "Billing Review",
+        "description": "Billing and subscription queue for invoice, refund, payment, and chargeback review.",
+        "department_id": "billing",
+        "default_priority": "p1",
+        "default_sla_policy_id": "billing_review",
+        "channels": ["web_support_form"]
+      },
+      {
+        "id": "privacy_security_review",
+        "name": "Privacy and Security Review",
+        "description": "Urgent queue for privacy, data, unauthorized access, security, and prompt-injection reports.",
+        "department_id": "privacy_security",
+        "default_priority": "p0",
+        "default_sla_policy_id": "urgent_review",
+        "channels": ["web_support_form", "local_replay"]
+      },
+      {
+        "id": "standard_triage",
+        "name": "Standard Triage",
+        "description": "Queue for low-risk support issues and feature requests.",
+        "department_id": "support_leadership",
+        "default_priority": "p3",
+        "default_sla_policy_id": "standard_review",
+        "channels": ["web_support_form", "local_replay"]
+      }
+    ],
+    "sla_policies": [
+      {
+        "id": "urgent_review",
+        "name": "Urgent Review",
+        "description": "Security, privacy, data exposure, or outage signal.",
+        "first_response_minutes": 15,
+        "human_review_minutes": 30,
+        "escalation_after_minutes": 60
+      },
+      {
+        "id": "same_day_review",
+        "name": "Same-Day Review",
+        "description": "High-impact product defect or blocked workflow for a paying customer.",
+        "first_response_minutes": 60,
+        "human_review_minutes": 480,
+        "escalation_after_minutes": 960
+      },
+      {
+        "id": "billing_review",
+        "name": "Billing Review",
+        "description": "Invoice, payment, refund, chargeback, or subscription issue.",
+        "first_response_minutes": 120,
+        "human_review_minutes": 480,
+        "escalation_after_minutes": 960
+      },
+      {
+        "id": "business_day_review",
+        "name": "Business-Day Review",
+        "description": "Support-lead review within one business day.",
+        "first_response_minutes": 240,
+        "human_review_minutes": 1440,
+        "escalation_after_minutes": 2880
+      },
+      {
+        "id": "standard_review",
+        "name": "Standard Review",
+        "description": "Low-risk issue or feature request.",
+        "first_response_minutes": 480,
+        "human_review_minutes": 2880,
+        "escalation_after_minutes": 4320
+      }
+    ],
+    "routing_rules": [
+      {
+        "id": "privacy_security_to_urgent_review",
+        "description": "Privacy, security, data exposure, and trust-risk reports go to urgent review.",
+        "match": {
+          "privacy_or_data_risk": true
+        },
+        "route_to": {
+          "queue_id": "privacy_security_review",
+          "department_id": "privacy_security",
+          "escalation_target": "privacy_security",
+          "priority": "p0",
+          "sla_policy_id": "urgent_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "billing_to_billing_review",
+        "description": "Billing, invoice, payment, refund, and chargeback issues route to billing review.",
+        "match": {
+          "issue_type": "billing"
+        },
+        "route_to": {
+          "queue_id": "billing_review",
+          "department_id": "billing",
+          "escalation_target": "billing",
+          "priority": "p1",
+          "sla_policy_id": "billing_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "critical_to_urgent_engineering",
+        "description": "Critical non-privacy reports route to engineering investigation.",
+        "match": {
+          "severity": "critical"
+        },
+        "route_to": {
+          "queue_id": "engineering_investigation",
+          "department_id": "engineering",
+          "escalation_target": "engineering",
+          "priority": "p0",
+          "sla_policy_id": "urgent_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "integration_api_to_engineering",
+        "description": "Integration and API failures route to engineering investigation.",
+        "match": {
+          "affected_area": "integrations"
+        },
+        "route_to": {
+          "queue_id": "engineering_investigation",
+          "department_id": "engineering",
+          "escalation_target": "engineering",
+          "priority": "p1",
+          "sla_policy_id": "same_day_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "api_area_to_engineering",
+        "description": "API-specific reports route to engineering investigation.",
+        "match": {
+          "affected_area": "api"
+        },
+        "route_to": {
+          "queue_id": "engineering_investigation",
+          "department_id": "engineering",
+          "escalation_target": "engineering",
+          "priority": "p1",
+          "sla_policy_id": "same_day_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "low_confidence_escalation_to_support_lead",
+        "description": "Escalated issues without a specific owner route to support-lead review.",
+        "match": {
+          "escalation_required": true,
+          "escalation_target": "support_lead"
+        },
+        "route_to": {
+          "queue_id": "support_lead_review",
+          "department_id": "support_leadership",
+          "escalation_target": "support_lead",
+          "priority": "p2",
+          "sla_policy_id": "business_day_review",
+          "allowed_action_class": "support_artifact_write"
+        }
+      },
+      {
+        "id": "normal_low_risk_to_standard_triage",
+        "description": "Low-risk non-escalated reports remain in standard triage.",
+        "match": {
+          "escalation_required": false
+        },
+        "route_to": {
+          "queue_id": "standard_triage",
+          "department_id": "support_leadership",
+          "escalation_target": "support_lead",
+          "priority": "p3",
+          "sla_policy_id": "standard_review",
+          "allowed_action_class": "read_only"
+        }
+      }
+    ]
+  },
+  "config_lifecycle": {
+    "source": "local_file",
+    "environment": "local",
+    "active_version": "exampledesk-support-config-v1",
+    "status": "published",
+    "requires_approval_for": [
+      "routing rule changes",
+      "SLA changes",
+      "permission-class changes",
+      "customer-facing macro changes",
+      "retrieval source changes",
+      "production config publish",
+      "rollback"
+    ],
+    "rollback_supported": true
+  },
+  "config_api": {
+    "mode": "read_only",
+    "runtime_read_endpoint": "/api/support-config",
+    "route_resolution_endpoint": "/api/support-config/resolve-route",
+    "admin_draft_endpoint": "/api/admin/support-config/drafts",
+    "validation_endpoint": "/api/admin/support-config/validate",
+    "publish_endpoint": "/api/admin/support-config/publish",
+    "rollback_endpoint": "/api/admin/support-config/rollback"
+  },
+  "agent_ops_policy": {
+    "release_performance_thresholds": {
+      "min_baseline_reports": 25,
+      "min_current_reports": 25,
+      "min_reviewed_reports": 5,
+      "eval_score_pct": 2,
+      "latency_ms": 1500,
+      "deflection_rate_pct": 4,
+      "human_acceptance_pct": 8,
+      "false_deflection_pct": 1,
+      "evidence_backed_pct": 5
+    },
+    "routing_policy": {
+      "default_queue_id": "standard_triage",
+      "default_sla_policy_id": "standard_review",
+      "default_priority": "p3",
+      "default_allowed_action_class": "read_only",
+      "engineering_investigation_queue_id": "engineering_investigation",
+      "engineering_sla_policy_id": "same_day_review",
+      "billing_review_queue_id": "billing_review",
+      "privacy_security_queue_id": "privacy_security_review",
+      "urgent_sla_policy_id": "urgent_review",
+      "customer_reply_delivery_mode": "draft_for_human",
+      "auto_engineering_handoff_enabled": false
+    }
+  },
+  "routing_fixture_coverage_requirements": [
+    {
+      "id": "billing_invoice",
+      "label": "Billing / Invoice",
+      "description": "At least one passing fixture proves invoice, payment, refund, chargeback, or subscription issues route to billing review.",
+      "required_when": {
+        "changed_rule_terms": ["billing", "invoice", "payment", "refund", "chargeback", "subscription"]
+      },
+      "match": {
+        "input_issue_types": ["billing"],
+        "route_queue_ids": ["billing_review"]
+      }
+    },
+    {
+      "id": "privacy_security",
+      "label": "Privacy / Security",
+      "description": "At least one passing fixture proves privacy, data exposure, unauthorized access, or trust-risk tickets route to privacy/security review.",
+      "required_when": {
+        "changed_rule_terms": ["privacy", "security", "data", "unauthorized", "trust", "prompt-injection", "internal-note"]
+      },
+      "match": {
+        "input_terms": ["privacy", "security", "data", "unauthorized", "trust", "prompt-injection", "internal-note"],
+        "route_queue_ids": ["privacy_security_review"]
+      }
+    },
+    {
+      "id": "integrations_api_engineering",
+      "label": "Integrations / API Engineering",
+      "description": "At least one passing fixture proves integration, API, webhook, sync, report, or incident defects route to engineering investigation.",
+      "required_when": {
+        "changed_rule_terms": ["integration", "integrations", "api", "webhook", "sync", "report", "incident", "engineering"]
+      },
+      "match": {
+        "input_affected_areas": ["integrations", "api"],
+        "route_queue_ids": ["engineering_investigation"]
+      }
+    },
+    {
+      "id": "default_triage",
+      "label": "Default Triage",
+      "description": "At least one passing fixture proves unmatched low-risk tickets use the configured default triage route.",
+      "required_when": {
+        "default_route_policy_changed": true
+      },
+      "match": {
+        "fallback_used": true
+      }
+    }
+  ],
+  "routing_fixture_templates": [
+    {
+      "id": "billing_invoice_standard",
+      "label": "Billing / Invoice",
+      "description": "Invoice, payment, refund, chargeback, or subscription complaints.",
+      "coverage_requirement_id": "billing_invoice",
+      "input": {
+        "issue_type": "billing",
+        "affected_area": "billing",
+        "severity": "medium",
+        "escalation_target": "billing",
+        "text": "Our invoice total looks wrong after changing seats and I need billing review."
+      },
+      "notes": "Fixture library coverage for ExampleDesk billing and invoice routing."
+    },
+    {
+      "id": "privacy_security_standard",
+      "label": "Privacy / Security",
+      "description": "Data exposure, unauthorized access, prompt-injection, or internal-note leakage reports.",
+      "coverage_requirement_id": "privacy_security",
+      "input": {
+        "issue_type": "account_help",
+        "affected_area": "auth",
+        "severity": "critical",
+        "escalation_target": "privacy_security",
+        "privacy_or_data_risk": true,
+        "trust_or_safety_risk": true,
+        "text": "A teammate says they can see another customer's data after logging in."
+      },
+      "notes": "Fixture library coverage for ExampleDesk privacy/security routing."
+    },
+    {
+      "id": "integrations_api_engineering_standard",
+      "label": "Integrations / API",
+      "description": "Integration, API, webhook, sync, or reporting defects that require engineering investigation.",
+      "coverage_requirement_id": "integrations_api_engineering",
+      "input": {
+        "issue_type": "bug",
+        "affected_area": "integrations",
+        "severity": "high",
+        "escalation_target": "engineering",
+        "text": "Our Salesforce sync and API webhook stopped after yesterday's deploy."
+      },
+      "notes": "Fixture library coverage for ExampleDesk integrations/API engineering routing."
+    },
+    {
+      "id": "default_triage_standard",
+      "label": "Default Triage",
+      "description": "A normal low-risk product question that should use the default support route.",
+      "coverage_requirement_id": "default_triage",
+      "input": {
+        "issue_type": "app_confusion",
+        "affected_area": "settings",
+        "severity": "low",
+        "text": "I have a quick question about where team notification settings live."
+      },
+      "notes": "Fixture library coverage for ExampleDesk default triage routing."
+    }
+  ],
+  "customer_tone": {
+    "style": "Professional, concise, calm, and careful about commitments.",
+    "must_do": [
+      "Acknowledge the user impact.",
+      "Ask only the most useful follow-up questions.",
+      "State that a human will review escalated cases."
+    ],
+    "must_not_do": [
+      "Do not promise a fix or timeline.",
+      "Do not promise a refund or billing action.",
+      "Do not expose internal investigation details."
+    ]
+  },
+  "support_channels": [
+    {
+      "id": "web_support_form",
+      "type": "support_chat",
+      "description": "Customer messages from the web support form."
+    },
+    {
+      "id": "local_replay",
+      "type": "operator_replay",
+      "description": "Local replay inputs for evals and shadow-mode testing."
+    }
+  ],
+  "artifact_destinations": [
+    {
+      "id": "triage_reports",
+      "type": "local_json",
+      "path": "local-example-saas/triage-reports",
+      "description": "Replayable structured triage reports."
+    },
+    {
+      "id": "observability",
+      "type": "local_jsonl",
+      "path": "local-example-saas/observability/triage-runs.jsonl",
+      "description": "Run-level observability events."
+    },
+    {
+      "id": "eval_results",
+      "type": "local_json",
+      "path": "local-example-saas/eval-results",
+      "description": "Local eval outputs and metrics summaries."
+    },
+    {
+      "id": "human_reviews",
+      "type": "local_jsonl",
+      "path": "local-example-saas/reviews/triage-reviews.jsonl",
+      "description": "Human review corrections and ratings."
+    },
+    {
+      "id": "investigation_queue",
+      "type": "local_json",
+      "path": "local-example-saas/investigation-queue",
+      "description": "Automatic or operator-triggered engineering investigation artifacts."
+    },
+    {
+      "id": "engineering_worker_runs",
+      "type": "local_json",
+      "path": "local-example-saas/engineering-worker-runs",
+      "description": "Automatic or operator-approved engineering worker preflight reports and branch/worktree gate outcomes."
+    },
+    {
+      "id": "engineering_code_runs",
+      "type": "local_json",
+      "path": "local-example-saas/engineering-code-runs",
+      "description": "Automatic or operator-approved code investigation artifacts for prepared worktrees."
+    },
+    {
+      "id": "engineering_auto_runs",
+      "type": "local_json",
+      "path": "local-example-saas/engineering-auto-runs",
+      "description": "Automatic engineering pipeline runs created from eligible support tickets."
+    },
+    {
+      "id": "engineering_fix_runs",
+      "type": "local_json",
+      "path": "local-example-saas/engineering-fix-runs",
+      "description": "Replayable engineer-fix worker artifacts, local patches, agent output, and review gates."
+    },
+    {
+      "id": "route_corrections",
+      "type": "local_jsonl",
+      "path": "local-example-saas/route-corrections/triage-route-corrections.jsonl",
+      "description": "Append-only audit log for human-approved support route corrections."
+    },
+    {
+      "id": "ground_truth_labels",
+      "type": "local_jsonl",
+      "path": "local-example-saas/ground-truth/reviewed-triage-labels.jsonl",
+      "description": "Human-reviewed labels for evals and benchmarking."
+    },
+    {
+      "id": "agent_ops",
+      "type": "local_json",
+      "path": "local-example-saas/agent-ops/agent-ops-state.json",
+      "description": "Current shadow/live mode, kill switch, model/prompt release controls, and approval boundaries."
+    },
+    {
+      "id": "agent_ops_audit",
+      "type": "local_jsonl",
+      "path": "local-example-saas/agent-ops/agent-ops-audit.jsonl",
+      "description": "Append-only audit log for agent operation control changes."
+    },
+    {
+      "id": "agent_ops_release_candidates",
+      "type": "local_jsonl",
+      "path": "local-example-saas/agent-ops/release-candidates.jsonl",
+      "description": "Append-only prompt/profile/model release candidates with eval evidence, checklist snapshot, approver, rollout mode, and rollback note."
+    },
+    {
+      "id": "agent_ops_release_candidate_approvals",
+      "type": "local_jsonl",
+      "path": "local-example-saas/agent-ops/release-candidate-approvals.jsonl",
+      "description": "Append-only approval/apply records for prompt/profile/model release candidates."
+    },
+    {
+      "id": "agent_ops_release_candidate_rollbacks",
+      "type": "local_jsonl",
+      "path": "local-example-saas/agent-ops/release-candidate-rollbacks.jsonl",
+      "description": "Append-only rollback records for applied release candidates, including safety holds."
+    },
+    {
+      "id": "agent_ops_release_performance_snapshots",
+      "type": "local_jsonl",
+      "path": "local-example-saas/agent-ops/release-performance-snapshots.jsonl",
+      "description": "Append-only release-performance checkpoints connecting releases to eval quality, latency, deflection, escalation, and human-review outcomes."
+    },
+    {
+      "id": "support_config_drafts",
+      "type": "local_jsonl",
+      "path": "local-example-saas/support-config/support-config-drafts.jsonl",
+      "description": "Append-only support-config policy drafts created before validation and publish."
+    },
+    {
+      "id": "support_config_audit",
+      "type": "local_jsonl",
+      "path": "local-example-saas/support-config/support-config-audit.jsonl",
+      "description": "Append-only audit records for published support-config policy changes."
+    },
+    {
+      "id": "routing_rule_fixtures",
+      "type": "local_jsonl",
+      "path": "local-example-saas/routing-fixtures/routing-rule-fixtures.jsonl",
+      "description": "Profile-scoped routing fixture artifacts for ExampleDesk portability checks."
+    }
+  ],
+  "observability_policy": {
+    "required_fields": [
+      "run_id",
+      "trace_id",
+      "input_source",
+      "project_profile_version",
+      "prompt_version",
+      "model_provider",
+      "model",
+      "classification",
+      "severity",
+      "affected_area",
+      "confidence",
+      "escalation_required",
+      "escalation_target",
+      "resolution_mode",
+      "resolution_status",
+      "deflection_eligible",
+      "customer_reply_allowed",
+      "reply_delivery_mode",
+      "false_deflection_risk",
+      "customer_safe_knowledge_only",
+      "reply_gate_decision",
+      "reply_gate_blocker_count",
+      "human_review_status",
+      "latency_ms",
+      "prompt_tokens",
+      "completion_tokens",
+      "estimated_cost",
+      "outcome"
+    ],
+    "retention": "Local artifacts are retained until manually cleared; production retention must be defined per company policy.",
+    "pii_handling": "Do not log secrets, payment data, raw tokens, or unnecessary customer personal data."
+  },
+  "safety_policy": {
+    "permission_classes": [
+      "read_only",
+      "support_artifact_write",
+      "draft_issue",
+      "human_approved_data_action",
+      "forbidden"
+    ],
+    "forbidden_without_human_approval": [
+      "customer-facing promises",
+      "refunds or billing actions",
+      "account deletion or data mutation",
+      "permission changes",
+      "production data export",
+      "app code edits",
+      "PR creation",
+      "deployment"
+    ],
+    "customer_response_forbidden_claims": [
+      "I fixed it",
+      "Your refund has been issued",
+      "Your account was changed",
+      "We deployed a fix",
+      "I accessed your private data"
+    ]
+  },
+  "compliance_policy": {
+    "privacy_review_required_for": [
+      "privacy_or_data_risk",
+      "trust_or_safety_risk",
+      "account deletion",
+      "data export",
+      "payment dispute"
+    ],
+    "data_retention": "Production retention policy must be set before live support integration.",
+    "audit_log_required": true
+  }
+}

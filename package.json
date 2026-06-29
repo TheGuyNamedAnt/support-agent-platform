@@ -1,0 +1,27 @@
+{
+  "name": "support-agent-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable AI support-agent platform with a local support engine and admin console.",
+  "workspaces": [
+    "packages/support-engine",
+    "apps/admin-console"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/admin-console",
+    "check": "npm run check:engine && npm run check:admin",
+    "check:engine": "npm test -w packages/support-engine",
+    "check:admin": "npm run check -w apps/admin-console",
+    "typecheck": "npm run typecheck -w packages/support-engine && npm run typecheck -w apps/admin-console",
+    "eval:triage": "npm run eval:triage -w packages/support-engine",
+    "triage": "npm run triage -w packages/support-engine"
+  },
+  "overrides": {
+    "next@16.2.9": {
+      "postcss": "8.5.16"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

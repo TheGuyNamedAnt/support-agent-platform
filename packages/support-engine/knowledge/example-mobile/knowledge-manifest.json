@@ -1,0 +1,1376 @@
+{
+  "schema_version": "1.0.0",
+  "project": "example-mobile",
+  "last_updated": "2026-06-28",
+  "purpose": "Routing manifest for audience-safe, token-efficient ExampleApp support-agent retrieval. Includes full Markdown inventory validation.",
+  "global_rules": {
+    "customer_reply_allowed_audiences": [
+      "customer"
+    ],
+    "triage_reasoning_allowed_audiences": [
+      "customer",
+      "internal",
+      "policy",
+      "known_issue"
+    ],
+    "engineering_handoff_allowed_audiences": [
+      "customer",
+      "internal",
+      "engineering",
+      "policy",
+      "known_issue",
+      "release_note"
+    ],
+    "default_customer_chunk_limit": 3,
+    "default_internal_chunk_limit": 3,
+    "default_engineering_chunk_limit": 2,
+    "avoid_raw_code_in_normal_support": true
+  },
+  "token_budget_guidance": {
+    "simple_customer_reply_tokens": "2000-5000",
+    "triage_report_tokens": "5000-10000",
+    "engineering_investigation_tokens": "10000-30000",
+    "normal_support_should_not_load": [
+      "entire source files",
+      "full schema dumps",
+      "all platform docs",
+      "all chat history"
+    ]
+  },
+  "documents": [
+    {
+      "id": "customer_shared_support_boundaries",
+      "path": "customer/shared/support-boundaries.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "settings",
+        "blocking",
+        "streaks",
+        "friends",
+        "notifications",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "billing",
+        "account_help",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 700
+    },
+    {
+      "id": "internal_escalation_policy",
+      "path": "internal/escalation-policy.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "blocking",
+        "friends",
+        "streaks",
+        "settings",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "billing",
+        "account_help",
+        "crash",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 1000
+    },
+    {
+      "id": "internal_triage_routing",
+      "path": "internal/triage-routing.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "onboarding",
+        "screen_time_tracking",
+        "streaks",
+        "blocking",
+        "friends",
+        "notifications",
+        "billing",
+        "auth",
+        "settings",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "feature_request",
+        "account_help",
+        "billing",
+        "app_confusion",
+        "performance",
+        "crash",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 1200
+    },
+    {
+      "id": "policy_customer_response",
+      "path": "policies/customer-response-policy.md",
+      "audience": "policy",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "billing",
+        "account_help",
+        "app_confusion",
+        "performance",
+        "crash",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 900
+    },
+    {
+      "id": "support_policy_phase_1_boundaries",
+      "path": "support-policy/phase-1-boundaries.md",
+      "audience": "policy",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 900
+    },
+    {
+      "id": "support_policy_streak_policy",
+      "path": "support-policy/streak-policy.md",
+      "audience": "policy",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "streaks",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 100,
+      "max_tokens": 900
+    },
+    {
+      "id": "known_bugs_active_known_bugs",
+      "path": "known-bugs/active-known-bugs.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 96,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_blocking",
+      "path": "customer/android/blocking.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "blocking",
+        "screen_time_tracking",
+        "onboarding"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 95,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_blocking",
+      "path": "customer/ios/blocking.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "blocking",
+        "screen_time_tracking",
+        "onboarding"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 95,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_shared_billing_account",
+      "path": "customer/shared/billing-and-account.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "billing",
+        "account_help"
+      ],
+      "priority": 95,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_billing_free_days",
+      "path": "customer/android/billing-and-free-days.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "billing",
+        "account_help",
+        "app_confusion"
+      ],
+      "priority": 94,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_billing_free_days",
+      "path": "customer/ios/billing-and-free-days.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "billing",
+        "account_help",
+        "app_confusion"
+      ],
+      "priority": 94,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_onboarding",
+      "path": "customer/android/onboarding.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "onboarding",
+        "auth",
+        "billing",
+        "blocking",
+        "screen_time_tracking",
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "account_help",
+        "billing",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 92,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_onboarding",
+      "path": "customer/ios/onboarding.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "onboarding",
+        "auth",
+        "billing",
+        "blocking",
+        "screen_time_tracking",
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "account_help",
+        "billing",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 92,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_shared_account_privacy_settings",
+      "path": "customer/shared/account-privacy-settings.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "auth",
+        "settings",
+        "billing",
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "account_help",
+        "billing",
+        "app_confusion"
+      ],
+      "priority": 92,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_app_selection_limits",
+      "path": "customer/android/app-selection-and-limits.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "blocking",
+        "screen_time_tracking",
+        "streaks",
+        "onboarding",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_notifications_entry_points",
+      "path": "customer/android/notifications-and-entry-points.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "notifications",
+        "blocking",
+        "friends",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_tasks_ai",
+      "path": "customer/android/tasks-and-ai.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "notifications",
+        "blocking",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_app_selection_limits",
+      "path": "customer/ios/app-selection-and-limits.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "blocking",
+        "screen_time_tracking",
+        "streaks",
+        "onboarding",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_notifications_entry_points",
+      "path": "customer/ios/notifications-and-entry-points.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "notifications",
+        "blocking",
+        "friends",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_ios_tasks_ai",
+      "path": "customer/ios/tasks-and-ai.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "notifications",
+        "blocking",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 90,
+      "max_tokens": 900
+    },
+    {
+      "id": "internal_failure_modes",
+      "path": "internal/failure-modes.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "onboarding",
+        "screen_time_tracking",
+        "streaks",
+        "blocking",
+        "friends",
+        "notifications",
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "performance",
+        "crash"
+      ],
+      "priority": 90,
+      "max_tokens": 1400
+    },
+    {
+      "id": "customer_shared_friends_competitions_chat",
+      "path": "customer/shared/friends-competitions-chat.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "friends",
+        "streaks",
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 88,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_shared_notifications_entry_points",
+      "path": "customer/shared/notifications-and-entry-points.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "notifications",
+        "blocking",
+        "friends",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 88,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_shared_tasks_ai",
+      "path": "customer/shared/tasks-and-ai.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "blocking",
+        "notifications",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 88,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_android_support_requests_media",
+      "path": "customer/android/support-requests-and-media.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "settings",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance",
+        "unknown"
+      ],
+      "priority": 87,
+      "max_tokens": 800
+    },
+    {
+      "id": "customer_ios_support_requests_media",
+      "path": "customer/ios/support-requests-and-media.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "settings",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance",
+        "unknown"
+      ],
+      "priority": 87,
+      "max_tokens": 800
+    },
+    {
+      "id": "customer_android_audio_voice",
+      "path": "customer/android/audio-and-voice.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "settings",
+        "notifications",
+        "auth"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 86,
+      "max_tokens": 800
+    },
+    {
+      "id": "customer_ios_audio_voice",
+      "path": "customer/ios/audio-and-voice.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "settings",
+        "notifications",
+        "auth"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 86,
+      "max_tokens": 800
+    },
+    {
+      "id": "customer_shared_support_requests_media",
+      "path": "customer/shared/support-requests-and-media.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "settings",
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance",
+        "unknown"
+      ],
+      "priority": 85,
+      "max_tokens": 800
+    },
+    {
+      "id": "release_notes_current_release",
+      "path": "release-notes/current-release.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 84,
+      "max_tokens": 900
+    },
+    {
+      "id": "customer_shared_audio_voice",
+      "path": "customer/shared/audio-and-voice.md",
+      "audience": "customer",
+      "safe_for_customer": true,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "settings",
+        "notifications",
+        "auth"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "performance"
+      ],
+      "priority": 82,
+      "max_tokens": 800
+    },
+    {
+      "id": "engineering_source_map",
+      "path": "engineering/source-map.md",
+      "audience": "engineering",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "onboarding",
+        "screen_time_tracking",
+        "streaks",
+        "blocking",
+        "friends",
+        "notifications",
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "performance",
+        "crash"
+      ],
+      "priority": 80,
+      "max_tokens": 1500
+    },
+    {
+      "id": "product_android_audio_voice",
+      "path": "product/android/audio-voice.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "notifications",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_billing_free_days",
+      "path": "product/android/billing-free-days.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "billing"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "billing"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_blocking",
+      "path": "product/android/blocking.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "blocking"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_notifications_entry_points",
+      "path": "product/android/notifications-entry-points.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_onboarding",
+      "path": "product/android/onboarding.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "onboarding"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_screen_time_tracking",
+      "path": "product/android/screen-time-tracking.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "screen_time_tracking"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_streaks",
+      "path": "product/android/streaks.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "streaks"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_support_requests_media",
+      "path": "product/android/support-requests-media.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_android_tasks_and_ai",
+      "path": "product/android/tasks-and-ai.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "android"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "feature_request"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_audio_voice",
+      "path": "product/ios/audio-voice.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "notifications",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_billing_free_days",
+      "path": "product/ios/billing-free-days.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "billing"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "billing"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_blocking",
+      "path": "product/ios/blocking.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "blocking"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_notifications_entry_points",
+      "path": "product/ios/notifications-entry-points.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_onboarding",
+      "path": "product/ios/onboarding.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "onboarding"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_screen_time_tracking",
+      "path": "product/ios/screen-time-tracking.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "screen_time_tracking"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_streaks",
+      "path": "product/ios/streaks.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "streaks"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_support_requests_media",
+      "path": "product/ios/support-requests-media.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_ios_tasks_and_ai",
+      "path": "product/ios/tasks-and-ai.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "feature_request"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_account_privacy_settings",
+      "path": "product/shared/account-privacy-settings.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "billing",
+        "auth",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "account_help"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_audio_voice",
+      "path": "product/shared/audio-voice.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "notifications",
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_billing_free_days",
+      "path": "product/shared/billing-free-days.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "billing"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "billing"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_notifications_entry_points",
+      "path": "product/shared/notifications-entry-points.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "notifications"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_social",
+      "path": "product/shared/social.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "friends"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_streak_rules",
+      "path": "product/shared/streak-rules.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "streaks"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_support_requests_media",
+      "path": "product/shared/support-requests-media.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "settings"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "product_shared_tasks_and_ai",
+      "path": "product/shared/tasks-and-ai.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown",
+        "feature_request"
+      ],
+      "priority": 78,
+      "max_tokens": 900
+    },
+    {
+      "id": "readme",
+      "path": "README.md",
+      "audience": "internal",
+      "safe_for_customer": false,
+      "platforms": [
+        "ios",
+        "android",
+        "shared"
+      ],
+      "affected_areas": [
+        "unknown"
+      ],
+      "issue_types": [
+        "bug",
+        "app_confusion",
+        "unknown"
+      ],
+      "priority": 50,
+      "max_tokens": 900
+    }
+  ],
+  "legacy_sources": [
+    {
+      "path": "product/",
+      "note": "Existing retrieval source. Keep until manifest-aware retrieval replaces broad product_docs loading."
+    },
+    {
+      "path": "support-policy/",
+      "note": "Existing support policy source. Policy enforcement should remain deterministic outside the LLM."
+    },
+    {
+      "path": "known-bugs/",
+      "note": "Existing known bug source. Known bugs are internal unless marked customer-safe."
+    }
+  ]
+}

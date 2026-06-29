@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://support-agent.local/contracts/company-profile.schema.json",
+  "title": "Universal Company Support Agent Profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile_kind",
+    "company",
+    "products",
+    "project",
+    "issue_types",
+    "affected_areas",
+    "severity_policy",
+    "escalation_rules",
+    "safe_actions",
+    "forbidden_actions",
+    "diagnostic_fields",
+    "human_review_destinations",
+    "retrieval_sources",
+    "customer_tone",
+    "support_channels",
+    "artifact_destinations",
+    "observability_policy",
+    "safety_policy",
+    "compliance_policy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "profile_kind": {
+      "const": "company_support_agent"
+    },
+    "company": {
+      "type": "object",
+      "required": ["name", "slug", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "support_email": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "slug", "description", "platforms"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "slug": { "type": "string" },
+          "description": { "type": "string" },
+          "platforms": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "slug", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "support_email": { "type": "string" }
+      }
+    },
+    "issue_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "affected_areas": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "severity_policy": {
+      "type": "object",
+      "required": ["levels", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["severity", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "severity": { "type": "string" },
+              "description": { "type": "string" },
+              "examples": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "escalation_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "target", "priority"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "target": { "type": "string" },
+          "priority": { "type": "string" },
+          "examples": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "policy_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "match", "set"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "match": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "any_text_patterns": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "all_text_patterns": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "issue_type": { "type": "string" },
+              "affected_area": { "type": "string" },
+              "unless_issue_type": { "type": "string" }
+            }
+          },
+          "set": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue_type": { "type": "string" },
+              "affected_area": { "type": "string" },
+              "severity": { "type": "string" },
+              "escalation_required": { "type": "boolean" },
+              "escalation_target": { "type": "string" },
+              "suggested_internal_priority": { "type": "string" },
+              "human_review_status": { "type": "string" },
+              "trust_or_safety_risk": { "type": "boolean" },
+              "privacy_or_data_risk": { "type": "boolean" }
+            }
+          },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "safe_actions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "diagnostic_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "human_review_destinations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "retrieval_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "description", "freshness_policy"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "freshness_policy": { "type": "string" },
+          "path": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "retrieval_planning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform_patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["platform", "patterns"],
+            "additionalProperties": false,
+            "properties": {
+              "platform": { "type": "string" },
+              "patterns": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "area_patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["affected_area", "query_terms", "patterns"],
+            "additionalProperties": false,
+            "properties": {
+              "affected_area": { "type": "string" },
+              "query_terms": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "patterns": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "include_internal": { "type": "boolean" }
+            }
+          }
+        },
+        "high_risk_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "default_source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "internal_source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "engineering_source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "knowledge_manifest_path": {
+      "type": "string"
+    },
+    "customer_macros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "applies_to", "customer_safe_template"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "applies_to": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue_type": { "type": "string" },
+              "affected_area": { "type": "string" },
+              "escalation_required": { "type": "boolean" }
+            }
+          },
+          "customer_safe_template": { "type": "string" },
+          "ask_for": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "must_not_say": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "support_structure": {
+      "type": "object",
+      "required": ["departments", "queues", "sla_policies", "routing_rules"],
+      "additionalProperties": false,
+      "properties": {
+        "departments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "description", "escalation_target"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "escalation_target": { "type": "string" },
+              "owner": { "type": "string" }
+            }
+          }
+        },
+        "queues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "description", "department_id", "default_priority", "default_sla_policy_id"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "department_id": { "type": "string" },
+              "default_priority": { "type": "string" },
+              "default_sla_policy_id": { "type": "string" },
+              "channels": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "sla_policies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "description", "first_response_minutes", "human_review_minutes", "escalation_after_minutes"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "first_response_minutes": { "type": "number" },
+              "human_review_minutes": { "type": "number" },
+              "escalation_after_minutes": { "type": "number" }
+            }
+          }
+        },
+        "routing_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "match", "route_to"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "match": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "issue_type": { "type": "string" },
+                  "affected_area": { "type": "string" },
+                  "severity": {
+                    "oneOf": [
+                      { "type": "string" },
+                      {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "uniqueItems": true
+                      }
+                    ]
+                  },
+                  "escalation_required": { "type": "boolean" },
+                  "escalation_target": { "type": "string" },
+                  "platform": {
+                    "oneOf": [
+                      { "type": "string" },
+                      {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "uniqueItems": true
+                      }
+                    ]
+                  },
+                  "customer_segment": {
+                    "oneOf": [
+                      { "type": "string" },
+                      {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "uniqueItems": true
+                      }
+                    ]
+                  },
+                  "trust_or_safety_risk": { "type": "boolean" },
+                  "privacy_or_data_risk": { "type": "boolean" },
+                  "any_text_patterns": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "uniqueItems": true
+                  }
+                }
+              },
+              "route_to": {
+                "type": "object",
+                "required": ["queue_id", "department_id", "escalation_target", "priority", "sla_policy_id", "allowed_action_class"],
+                "additionalProperties": false,
+                "properties": {
+                  "queue_id": { "type": "string" },
+                  "department_id": { "type": "string" },
+                  "escalation_target": { "type": "string" },
+                  "priority": { "type": "string" },
+                  "sla_policy_id": { "type": "string" },
+                  "allowed_action_class": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "routing_fixture_coverage_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description", "match"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "required": { "type": "boolean" },
+          "required_when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "changed_rule_terms": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "default_route_policy_changed": { "type": "boolean" }
+            }
+          },
+          "match": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "input_terms": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_terms": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "input_issue_types": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "input_affected_areas": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "input_escalation_targets": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_matched_rule_ids": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_queue_ids": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_department_ids": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_escalation_targets": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "route_allowed_action_classes": {
+                "type": "array",
+                "items": { "type": "string" },
+                "uniqueItems": true
+              },
+              "fallback_used": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "routing_fixture_templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description", "input"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "coverage_requirement_id": { "type": "string" },
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue_type": { "type": "string" },
+              "affected_area": { "type": "string" },
+              "severity": {
+                "enum": ["low", "medium", "high", "critical"]
+              },
+              "escalation_required": { "type": "boolean" },
+              "escalation_target": { "type": "string" },
+              "platform": { "type": "string" },
+              "customer_segment": { "type": "string" },
+              "trust_or_safety_risk": { "type": "boolean" },
+              "privacy_or_data_risk": { "type": "boolean" },
+              "text": { "type": "string" }
+            }
+          },
+          "notes": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "config_lifecycle": {
+      "type": "object",
+      "required": ["source", "environment", "active_version", "status", "requires_approval_for", "rollback_supported"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "enum": ["local_file", "config_api", "database", "remote_config"] },
+        "environment": { "enum": ["local", "staging", "production"] },
+        "active_version": { "type": "string" },
+        "status": { "enum": ["draft", "published", "deprecated"] },
+        "requires_approval_for": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "rollback_supported": { "type": "boolean" },
+        "audit_log_destination_id": { "type": "string" }
+      }
+    },
+    "config_api": {
+      "type": "object",
+      "required": ["mode", "runtime_read_endpoint", "route_resolution_endpoint"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["read_only", "draft_publish", "managed_service"] },
+        "runtime_read_endpoint": { "type": "string" },
+        "route_resolution_endpoint": { "type": "string" },
+        "admin_draft_endpoint": { "type": "string" },
+        "validation_endpoint": { "type": "string" },
+        "publish_endpoint": { "type": "string" },
+        "rollback_endpoint": { "type": "string" }
+      }
+    },
+    "customer_tone": {
+      "type": "object",
+      "required": ["style", "must_do", "must_not_do"],
+      "additionalProperties": false,
+      "properties": {
+        "style": { "type": "string" },
+        "must_do": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "must_not_do": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "support_channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "artifact_destinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "path": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "observability_policy": {
+      "type": "object",
+      "required": ["required_fields", "retention", "pii_handling"],
+      "additionalProperties": false,
+      "properties": {
+        "required_fields": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "retention": { "type": "string" },
+        "pii_handling": { "type": "string" }
+      }
+    },
+    "safety_policy": {
+      "type": "object",
+      "required": ["permission_classes", "forbidden_without_human_approval", "customer_response_forbidden_claims"],
+      "additionalProperties": false,
+      "properties": {
+        "permission_classes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "forbidden_without_human_approval": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "restricted_request_categories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "customer_response_forbidden_claims": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "compliance_policy": {
+      "type": "object",
+      "required": ["privacy_review_required_for", "data_retention", "audit_log_required"],
+      "additionalProperties": false,
+      "properties": {
+        "privacy_review_required_for": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "data_retention": { "type": "string" },
+        "audit_log_required": { "type": "boolean" }
+      }
+    }
+  }
+}

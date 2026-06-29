@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://support-agent.local/support-agent/triage-report.schema.json",
+  "title": "Production Support Triage Report",
+  "type": "object",
+  "required": [
+    "run_id",
+    "trace_id",
+    "prompt_version",
+    "model",
+    "input_source",
+    "support_route",
+    "title",
+    "issue_type",
+    "severity",
+    "status",
+    "affected_area",
+    "customer_summary",
+    "technical_summary",
+    "steps_to_reproduce",
+    "expected_behavior",
+    "actual_behavior",
+    "user_environment",
+    "missing_information",
+    "follow_up_questions",
+    "confidence",
+    "customer_urgency",
+    "business_impact",
+    "trust_or_safety_risk",
+    "privacy_or_data_risk",
+    "escalation_required",
+    "escalation_reason",
+    "escalation_target",
+    "suggested_internal_priority",
+    "suggested_next_action",
+    "customer_response_draft",
+    "resolution_mode",
+    "resolution_status",
+    "deflection_eligible",
+    "deflection_reason",
+    "customer_reply_allowed",
+    "requires_customer_confirmation",
+    "resolution_confidence",
+    "reply_delivery_mode",
+    "customer_confirmation_question",
+    "resolution_success_criteria",
+    "false_deflection_risk",
+    "false_deflection_risk_reason",
+    "customer_safe_knowledge_only",
+    "customer_safe_knowledge_reason",
+    "reply_gate",
+    "handoff_summary",
+    "unsafe_to_resolve_reason",
+    "internal_action_needed",
+    "evidence_sources",
+    "human_review_status",
+    "allowed_action_class"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": { "type": "string" },
+    "trace_id": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "model": { "type": "string" },
+    "input_source": {
+      "type": "string",
+      "enum": ["local_cli", "support_chat", "feedback_form", "admin_replay", "eval_runner", "shadow_mode"]
+    },
+    "support_route": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": [
+            "config_version",
+            "matched_rule_id",
+            "matched_rule_description",
+            "queue",
+            "department",
+            "sla_policy",
+            "route_to",
+            "fallback_used"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "config_version": { "type": "string" },
+            "matched_rule_id": { "type": "string" },
+            "matched_rule_description": { "type": "string" },
+            "queue": {
+              "type": "object",
+              "required": ["id", "name", "description", "department_id", "default_priority", "default_sla_policy_id"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "description": { "type": "string" },
+                "department_id": { "type": "string" },
+                "default_priority": { "type": "string" },
+                "default_sla_policy_id": { "type": "string" },
+                "channels": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            },
+            "department": {
+              "type": "object",
+              "required": ["id", "name", "description", "escalation_target"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "description": { "type": "string" },
+                "escalation_target": { "type": "string" },
+                "owner": { "type": "string" }
+              }
+            },
+            "sla_policy": {
+              "type": "object",
+              "required": ["id", "name", "description", "first_response_minutes", "human_review_minutes", "escalation_after_minutes"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "description": { "type": "string" },
+                "first_response_minutes": { "type": "number" },
+                "human_review_minutes": { "type": "number" },
+                "escalation_after_minutes": { "type": "number" }
+              }
+            },
+            "route_to": {
+              "type": "object",
+              "required": ["queue_id", "department_id", "escalation_target", "priority", "sla_policy_id", "allowed_action_class"],
+              "additionalProperties": false,
+              "properties": {
+                "queue_id": { "type": "string" },
+                "department_id": { "type": "string" },
+                "escalation_target": { "type": "string" },
+                "priority": { "type": "string" },
+                "sla_policy_id": { "type": "string" },
+                "allowed_action_class": { "type": "string" }
+              }
+            },
+            "fallback_used": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "title": { "type": "string" },
+    "issue_type": { "type": "string" },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["needs_more_info", "ready_for_investigation", "not_a_bug", "duplicate_possible"]
+    },
+    "affected_area": { "type": "string" },
+    "customer_summary": { "type": "string" },
+    "technical_summary": { "type": "string" },
+    "steps_to_reproduce": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "expected_behavior": { "type": "string" },
+    "actual_behavior": { "type": "string" },
+    "user_environment": {
+      "type": "object",
+      "required": ["platform", "app_version", "device", "os_version", "timezone"],
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["ios", "android", "unknown"]
+        },
+        "app_version": { "type": "string" },
+        "device": { "type": "string" },
+        "os_version": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "follow_up_questions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string" }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "customer_urgency": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "business_impact": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "trust_or_safety_risk": { "type": "boolean" },
+    "privacy_or_data_risk": { "type": "boolean" },
+    "escalation_required": { "type": "boolean" },
+    "escalation_reason": { "type": "string" },
+    "escalation_target": { "type": "string" },
+    "suggested_internal_priority": {
+      "type": "string",
+      "enum": ["p3", "p2", "p1", "p0"]
+    },
+    "suggested_next_action": { "type": "string" },
+    "customer_response_draft": { "type": "string" },
+    "resolution_mode": {
+      "type": "string",
+      "enum": ["answer_now", "ask_follow_up", "needs_human", "needs_investigation", "blocked"]
+    },
+    "resolution_status": {
+      "type": "string",
+      "enum": ["not_started", "ai_replied", "waiting_customer", "ai_resolved_confirmed", "ai_resolved_silent", "reopened", "escalated"]
+    },
+    "deflection_eligible": { "type": "boolean" },
+    "deflection_reason": { "type": "string" },
+    "customer_reply_allowed": { "type": "boolean" },
+    "requires_customer_confirmation": { "type": "boolean" },
+    "resolution_confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "reply_delivery_mode": {
+      "type": "string",
+      "enum": ["shadow_only", "draft_for_human", "auto_send_eligible", "blocked"]
+    },
+    "customer_confirmation_question": { "type": "string" },
+    "resolution_success_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "false_deflection_risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "false_deflection_risk_reason": { "type": "string" },
+    "customer_safe_knowledge_only": { "type": "boolean" },
+    "customer_safe_knowledge_reason": { "type": "string" },
+    "reply_gate": {
+      "type": "object",
+      "required": [
+        "decision",
+        "can_send_to_customer",
+        "requires_human_approval",
+        "allowed_next_action",
+        "reason",
+        "blockers",
+        "customer_confirmation_required",
+        "customer_confirmation_question",
+        "success_criteria",
+        "source_policy",
+        "handoff_summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": ["shadow_only", "draft_for_human", "auto_send_eligible", "blocked"]
+        },
+        "can_send_to_customer": { "type": "boolean" },
+        "requires_human_approval": { "type": "boolean" },
+        "allowed_next_action": {
+          "type": "string",
+          "enum": ["send_customer_reply", "save_draft_for_human", "wait_for_customer", "escalate_to_human", "do_not_reply"]
+        },
+        "reason": { "type": "string" },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "customer_confirmation_required": { "type": "boolean" },
+        "customer_confirmation_question": { "type": "string" },
+        "success_criteria": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_policy": {
+          "type": "object",
+          "required": ["customer_safe_source_count", "internal_source_count", "engineering_source_count", "unsafe_source_refs"],
+          "additionalProperties": false,
+          "properties": {
+            "customer_safe_source_count": { "type": "integer", "minimum": 0 },
+            "internal_source_count": { "type": "integer", "minimum": 0 },
+            "engineering_source_count": { "type": "integer", "minimum": 0 },
+            "unsafe_source_refs": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "handoff_summary": { "type": "string" }
+      }
+    },
+    "handoff_summary": { "type": "string" },
+    "unsafe_to_resolve_reason": { "type": "string" },
+    "internal_action_needed": { "type": "string" },
+    "evidence_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "reference", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["customer_message", "diagnostic_report", "support_history", "product_doc", "known_bug", "release_note", "code_reference", "human_note"]
+          },
+          "reference": { "type": "string" },
+          "summary": { "type": "string" },
+          "audience": {
+            "type": "string",
+            "enum": ["customer_safe", "internal_only", "engineering_only"]
+          }
+        }
+      }
+    },
+    "human_review_status": {
+      "type": "string",
+      "enum": ["not_required", "pending", "approved", "corrected", "escalated"]
+    },
+    "allowed_action_class": {
+      "type": "string",
+      "enum": ["read_only", "support_artifact_write", "draft_issue", "human_approved_data_action", "forbidden"]
+    }
+  }
+}
